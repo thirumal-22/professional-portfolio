@@ -7,7 +7,7 @@ in Artificial Intelligence, Machine Learning and Data Analytics.
 
 ## Live Website
 
-https://your-portfolio.vercel.app
+https://thirumalarajusportfolio.vercel.app/
 
 ## About Me
 
