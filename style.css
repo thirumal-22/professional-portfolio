@@ -3227,3 +3227,1628 @@ a.contact-item:hover strong {
     }
 
 }
+
+/* ========================================
+   PROJECT FILTERING
+======================================== */
+
+.project-filters {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 0 auto 20px;
+
+}
+
+
+/* Filter Buttons */
+
+.filter-btn {
+
+    padding: 10px 20px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    color: var(--muted);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+
+/* Filter Button Hover */
+
+.filter-btn:hover {
+
+    background: var(--alternate);
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* Selected Filter */
+
+.filter-btn.active {
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: #ffffff;
+
+}
+
+
+/* Project Counter */
+
+.project-count {
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-bottom: 30px;
+
+}
+
+
+/* Hide Filtered Projects */
+
+.project-card[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Project Filter Animation */
+
+.project-card.filter-enter {
+
+    animation: projectFadeIn 0.4s ease both;
+
+}
+
+
+@keyframes projectFadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ========================================
+   FILTER RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 800px) {
+
+    .project-filters {
+
+        gap: 10px;
+
+    }
+
+    .filter-btn {
+
+        padding: 9px 16px;
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .project-filters {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 10px;
+
+    }
+
+    .filter-btn {
+
+        width: 100%;
+
+        padding: 10px 8px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .filter-btn {
+
+        transition: none;
+
+    }
+
+    .filter-btn:hover {
+
+        transform: none;
+
+    }
+
+    .project-card.filter-enter {
+
+        animation: none;
+
+    }
+
+}
+
+/* ========================================
+   PROJECT DETAILS BUTTONS
+======================================== */
+
+.project-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.project-detail-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+}
+
+.project-detail-btn:hover {
+
+    background: var(--primary-hover);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ========================================
+   PROJECT MODAL
+======================================== */
+
+.project-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(850px, 92vw);
+
+    max-width: 850px;
+
+    max-height: 90vh;
+
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    overflow: auto;
+
+    overscroll-behavior: contain;
+
+    box-shadow:
+        0 20px 80px rgba(23, 35, 52, 0.18);
+
+}
+
+.project-modal[open] {
+
+    animation: modalAppear 0.3s ease both;
+
+}
+
+
+/* Modal Background Overlay */
+
+.project-modal::backdrop {
+
+    background: rgba(23, 35, 52, 0.45);
+
+    backdrop-filter: blur(4px);
+
+}
+
+
+/* Prevent Background Scrolling */
+
+body.modal-open {
+
+    overflow: hidden;
+
+}
+
+
+/* Modal Content */
+
+.modal-container {
+
+    padding: 32px;
+
+}
+
+
+/* ========================================
+   MODAL HEADER
+======================================== */
+
+.modal-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+.modal-eyebrow {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--accent);
+
+}
+
+
+/* Close Button */
+
+.modal-close {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    background: var(--alternate);
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    color: var(--primary);
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+}
+
+.modal-close:hover {
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+}
+
+
+/* ========================================
+   MODAL PROJECT HEADING
+======================================== */
+
+.modal-heading {
+
+    margin-bottom: 24px;
+
+}
+
+.modal-category {
+
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    margin-bottom: 12px;
+
+    background: var(--alternate);
+
+    border: 1px solid var(--border);
+
+    border-radius: 5px;
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+.modal-heading h2 {
+
+    font-size: clamp(24px, 4vw, 32px);
+
+    line-height: 1.3;
+
+    letter-spacing: -0.7px;
+
+    margin-bottom: 14px;
+
+}
+
+.modal-heading p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ========================================
+   PROJECT DASHBOARD IMAGE
+======================================== */
+
+.modal-image-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 180px;
+
+    background: var(--alternate);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.modal-image-wrapper img {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 420px;
+
+    object-fit: contain;
+
+}
+
+.modal-image-wrapper img[hidden] {
+
+    display: none;
+
+}
+
+.modal-image-caption {
+
+    margin-top: 8px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+}
+
+
+/* ========================================
+   MODAL INFORMATION SECTIONS
+======================================== */
+
+.modal-section {
+
+    margin-top: 26px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.modal-section h3 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 18px;
+
+    margin-bottom: 14px;
+
+    color: var(--text);
+
+}
+
+.modal-section h3 i {
+
+    color: var(--accent);
+
+    font-size: 16px;
+
+}
+
+.modal-section p {
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--muted);
+
+}
+
+.modal-section .detail-list {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ========================================
+   SYSTEM ARCHITECTURE DIAGRAM
+======================================== */
+
+.modal-architecture {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 22px 15px;
+
+    background: var(--alternate);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+}
+
+.architecture-step {
+
+    padding: 12px 15px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+}
+
+.architecture-arrow {
+
+    font-size: 14px;
+
+    color: var(--accent);
+
+}
+
+
+/* ========================================
+   PROJECT RESULTS
+======================================== */
+
+.modal-results {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(120px, 1fr));
+
+    gap: 12px;
+
+}
+
+.modal-result-card {
+
+    padding: 18px 12px;
+
+    background: var(--alternate);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    text-align: center;
+
+}
+
+.modal-result-card strong {
+
+    display: block;
+
+    font-size: 27px;
+
+    color: var(--primary);
+
+}
+
+.modal-result-card span {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+}
+
+#modal-result-note {
+
+    margin-top: 12px;
+
+    font-size: 11px;
+
+}
+
+
+/* ========================================
+   MODAL FOOTER
+======================================== */
+
+.modal-footer {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-top: 25px;
+
+}
+
+
+/* ========================================
+   MODAL ANIMATION
+======================================== */
+
+@keyframes modalAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px) scale(0.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .project-modal {
+
+        width: 94vw;
+
+        max-height: 92dvh;
+
+        border-radius: 10px;
+
+    }
+
+    .modal-container {
+
+        padding: 20px;
+
+    }
+
+    .modal-heading h2 {
+
+        font-size: 24px;
+
+    }
+
+    .modal-section h3 {
+
+        font-size: 16px;
+
+    }
+
+    .modal-architecture {
+
+        flex-direction: column;
+
+    }
+
+    .architecture-step {
+
+        width: 100%;
+
+    }
+
+    .architecture-arrow {
+
+        transform: rotate(90deg);
+
+    }
+
+    .modal-footer .btn {
+
+        width: 100%;
+
+    }
+
+    .project-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .project-detail-btn {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-modal[open] {
+
+        animation: none;
+
+    }
+
+    .project-detail-btn,
+    .modal-close {
+
+        transition: none;
+
+    }
+
+    .project-detail-btn:hover {
+
+        transform: none;
+
+    }
+
+}
+
+/* ========================================
+   CERTIFICATIONS AND ACHIEVEMENTS
+======================================== */
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+
+/* Certificate Card */
+
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(23, 35, 52, 0.08);
+}
+
+
+/* Certificate Image */
+
+.certificate-image {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    background: #f5f7fa;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.certificate-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    object-fit: contain;
+    background: #f5f7fa;
+    transition: transform 0.4s ease;
+}
+
+.certificate-card:hover .certificate-image img {
+    transform: scale(1.03);
+}
+
+
+/* Certificate Fallback Cover */
+
+.certificate-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.certificate-placeholder i {
+    font-size: 58px;
+}
+
+.certificate-placeholder span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.aws-cover {
+    background: #f5efe5;
+    color: #9b7138;
+}
+
+.microsoft-cover {
+    background: #eaf0f7;
+    color: #456b95;
+}
+
+.deloitte-cover {
+    background: #edf2e9;
+    color: #526c45;
+}
+
+.award-cover {
+    background: #f4f0e6;
+    color: #94743b;
+}
+
+
+/* Certificate Information */
+
+.certificate-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+    padding: 26px;
+}
+
+.certificate-type {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 14px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    color: #526c88;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.certificate-content h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text, #172334);
+    margin-bottom: 10px;
+}
+
+.certificate-issuer {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary, #243b53);
+    margin-bottom: 8px;
+}
+
+.certificate-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted, #64748b);
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.certificate-description {
+    color: var(--muted, #64748b);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.certificate-content .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+
+/* ========================================
+   CERTIFICATE ACTION BUTTONS
+======================================== */
+
+.certificate-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    width: 100%;
+}
+
+.certificate-preview-btn,
+.certificate-verify {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.certificate-preview-btn {
+    background: var(--primary, #243b53);
+    border: 1px solid var(--primary, #243b53);
+    color: #ffffff;
+}
+
+.certificate-preview-btn:hover {
+    background: #172334;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.certificate-verify {
+    background: #ffffff;
+    border: 1px solid var(--border, #e2e8f0);
+    color: var(--primary, #243b53);
+}
+
+.certificate-verify:hover {
+    background: #f1f5f9;
+    border-color: var(--primary, #243b53);
+}
+
+.certificate-verify i {
+    font-size: 10px;
+}
+
+
+/* Ensure hidden elements remain hidden */
+
+.certificate-image img[hidden],
+.certificate-actions [hidden],
+.certificate-modal [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   CERTIFICATE PREVIEW MODAL
+======================================== */
+
+.certificate-modal {
+    position: fixed;
+    inset: 0;
+    width: min(850px, 92vw);
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #172334;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 20px 80px rgba(23, 35, 52, 0.18);
+}
+
+.certificate-modal[open] {
+    animation: certificateModalIn 0.3s ease both;
+}
+
+.certificate-modal::backdrop {
+    background: rgba(23, 35, 52, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.certificate-modal-container {
+    padding: 30px;
+}
+
+.certificate-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.certificate-modal-header .eyebrow {
+    margin: 0;
+}
+
+#certificate-modal-title {
+    font-size: clamp(22px, 4vw, 28px);
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+#certificate-modal-issuer {
+    font-size: 15px;
+    font-weight: 600;
+    color: #526c88;
+    margin-bottom: 8px;
+}
+
+#certificate-modal-date {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+
+/* Full Certificate Image */
+
+.certificate-modal-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 15px;
+    background: #f5f7fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.certificate-modal-image img {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+}
+
+#certificate-image-message {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* Modal Footer */
+
+.certificate-modal-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+body.certificate-modal-open {
+    overflow: hidden;
+}
+
+
+/* Popup Animation */
+
+@keyframes certificateModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE CERTIFICATE SECTION
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .certificates-grid {
+        gap: 22px;
+    }
+
+    .certificate-content {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .certificates-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .certificate-image {
+        height: 280px;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .certificate-image {
+        height: 210px;
+    }
+
+    .certificate-content {
+        padding: 20px;
+    }
+
+    .certificate-content h3 {
+        font-size: 18px;
+    }
+
+    .certificate-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .certificate-modal {
+        width: 94vw;
+    }
+
+    .certificate-modal-container {
+        padding: 20px;
+    }
+
+    .certificate-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certificate-card,
+    .certificate-image img,
+    .certificate-preview-btn,
+    .certificate-verify {
+        transition: none;
+    }
+
+    .certificate-card:hover,
+    .certificate-card:hover .certificate-image img,
+    .certificate-preview-btn:hover {
+        transform: none;
+    }
+
+    .certificate-modal[open] {
+        animation: none;
+    }
+
+}
+
+/* ========================================
+   PROFESSIONAL CONTACT SECTION
+======================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: 65px;
+}
+
+
+/* Contact Information */
+
+.contact-information h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text, #172334);
+    margin-bottom: 18px;
+}
+
+.contact-intro {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--muted, #64748b);
+    margin-bottom: 35px;
+}
+
+
+/* Contact Details */
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #edf1f5;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    color: var(--primary, #243b53);
+    font-size: 19px;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+    background: var(--primary, #243b53);
+    color: #ffffff;
+}
+
+.contact-item h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text, #172334);
+}
+
+.contact-item a,
+.contact-item p {
+    font-size: 13px;
+    color: var(--muted, #64748b);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--primary, #243b53);
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   CONTACT FORM CONTAINER
+======================================== */
+
+.contact-form-wrapper {
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(23, 35, 52, 0.04);
+}
+
+.contact-form-wrapper h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text, #172334);
+    margin-bottom: 10px;
+}
+
+.form-intro {
+    font-size: 13px;
+    color: var(--muted, #64748b);
+    margin-bottom: 28px;
+}
+
+
+/* Form Fields */
+
+#contact-form .form-group {
+    margin-bottom: 22px;
+}
+
+#contact-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text, #172334);
+    margin-bottom: 9px;
+}
+
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    background: #fafbfc;
+    border: 1px solid #dce2e8;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #172334;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+#contact-form input:focus,
+#contact-form select:focus,
+#contact-form textarea:focus {
+    outline: none;
+    border-color: #526c88;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(82, 108, 136, 0.12);
+}
+
+#contact-form textarea {
+    resize: vertical;
+    min-height: 135px;
+    line-height: 1.7;
+}
+
+#contact-form select {
+    cursor: pointer;
+}
+
+
+/* Character Counter */
+
+.message-counter {
+    text-align: right;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 7px;
+}
+
+
+/* ========================================
+   SEND MESSAGE BUTTON
+======================================== */
+
+.contact-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--primary, #243b53);
+    border: 1px solid var(--primary, #243b53);
+    border-radius: 7px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-submit:hover:not(:disabled) {
+    background: #172334;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(23, 35, 52, 0.12);
+}
+
+.contact-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+
+/* Loading Spinner */
+
+.submit-spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: contactSpin 0.7s linear infinite;
+}
+
+@keyframes contactSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   SUCCESS AND ERROR MESSAGES
+======================================== */
+
+.contact-status {
+    padding: 14px;
+    margin-top: 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-status.success {
+    background: #edf6ef;
+    border: 1px solid #c4dfca;
+    color: #356345;
+}
+
+.contact-status.error {
+    background: #fff2f2;
+    border: 1px solid #efcccc;
+    color: #9c3636;
+}
+
+.contact-privacy {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #64748b;
+}
+
+#contact-form [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .contact-form-wrapper {
+        padding: 22px;
+    }
+
+    .contact-information h3 {
+        font-size: 24px;
+    }
+
+    .contact-form-wrapper h3 {
+        font-size: 20px;
+    }
+
+    .contact-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    #contact-form input,
+    #contact-form select,
+    #contact-form textarea {
+        font-size: 16px;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-icon,
+    .contact-submit {
+        transition: none;
+    }
+
+    .contact-submit:hover:not(:disabled) {
+        transform: none;
+    }
+
+    .submit-spinner {
+        animation: none;
+    }
+
+}
+
+/* ========================================
+   ACCESSIBILITY AND FINAL OPTIMIZATION
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #526c88;
+    outline-offset: 4px;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: #dce5ef;
+    color: #172334;
+}
+
+/* Respect user animation preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+}
